@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloxd Dev Ecosystem - Full App Snapshot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        :root { --brand: #00ff9d; --ink: #050505; --paper: #0a0a0a; --line: #1a1a1a; }
+        body { background-color: var(--ink); color: #ffffff; font-family: 'Inter', sans-serif; margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        .sidebar { width: 80px; border-right: 1px solid var(--line); background: var(--ink); display: flex; flex-direction: column; align-items: center; padding: 2rem 0; gap: 2rem; }
+        .main-content { flex: 1; overflow-y: auto; padding: 3rem; background: radial-gradient(circle at top right, rgba(0, 255, 157, 0.05), transparent); }
+        .nav-item { padding: 0.75rem; border-radius: 12px; color: #555; transition: all 0.2s; cursor: pointer; position: relative; }
+        .nav-item:hover { background: #111; color: #fff; }
+        .nav-item.active { background: rgba(0, 255, 157, 0.1); color: var(--brand); }
+        .card { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .brand-text { color: var(--brand); font-family: 'JetBrains Mono', monospace; font-weight: bold; }
+        .hidden { display: none; }
+        .grid-bg { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; }
+    </style>
+</head>
+<body class="grid-bg">
+    <nav class="sidebar">
+        <div class="brand-text text-2xl mb-4">BD</div>
+        <div class="nav-item active" onclick="showPage('feed')" title="Feed"><i class="lucide-layout-grid"></i></div>
+        <div class="nav-item" onclick="showPage('players')" title="Players"><i class="lucide-users"></i></div>
+        <div class="nav-item" onclick="showPage('mods')" title="Mods"><i class="lucide-package"></i></div>
+        <div class="nav-item" onclick="showPage('info')" title="Info"><i class="lucide-info"></i></div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Feed Page -->
+        <div id="page-feed" class="page max-w-2xl mx-auto">
+            <h1 class="text-3xl font-extrabold tracking-tighter mb-8 flex items-center gap-3">
+                <i class="lucide-flame text-brand"></i> RECENT ACTIVITY
+            </h1>
+            
+                <div class="card">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-zinc-800 border border-line overflow-hidden">
+                                <img src="https://lh3.googleusercontent.com/a/ACg8ocLuzUz7luFFupJenuZewAGp8dYO3khWfu9wU1CJsw-AnXGD2w=s96-c" class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm text-brand-text">pro proton</h3>
+                                <p class="text-zinc-500 text-[10px] font-mono">19/03/2026, 12:47:57</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-zinc-300 text-sm leading-relaxed mb-4 whitespace-pre-wrap">what's hi
+</p>
+                    
+                    <div class="flex gap-6 text-[10px] font-mono text-zinc-600 uppercase tracking-widest">
+                        <span>Likes: 0</span>
+                        <span>Comments: 1</span>
+                    </div>
+                </div>
+            
+        </div>
+
+        <!-- Players Page -->
+        <div id="page-players" class="page hidden max-w-4xl mx-auto">
+            <h1 class="text-3xl font-extrabold tracking-tighter mb-8">COMMUNITY PLAYERS</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                    <div class="card flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-line overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/a/ACg8ocLuzUz7luFFupJenuZewAGp8dYO3khWfu9wU1CJsw-AnXGD2w=s96-c" class="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-brand-text">pro proton</h3>
+                            <p class="text-zinc-500 text-[10px] font-mono uppercase tracking-widest">Level 1 • user</p>
+                        </div>
+                    </div>
+                
+                    <div class="card flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-line overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/a/ACg8ocJsIDVQqzbFEtHXshBLBv58qDUI0QGhldF80mWKPcDo_hBSjw=s96-c" class="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-brand-text">M. Taha</h3>
+                            <p class="text-zinc-500 text-[10px] font-mono uppercase tracking-widest">Level 1 • user</p>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+
+        <!-- Mods Page -->
+        <div id="page-mods" class="page hidden max-w-4xl mx-auto">
+            <h1 class="text-3xl font-extrabold tracking-tighter mb-8">RESOURCE HUB</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+            </div>
+        </div>
+
+        <!-- Info Page -->
+        <div id="page-info" class="page hidden max-w-2xl mx-auto">
+            <h1 class="text-3xl font-extrabold tracking-tighter mb-8">SYSTEM INFO</h1>
+            <div class="card space-y-6">
+                <section>
+                    <h2 class="text-brand-text font-bold mb-2 uppercase text-xs tracking-widest">About the Ecosystem</h2>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        This is a static snapshot of the Bloxd Dev Ecosystem. It captures the state of the community, including all posts, users, and shared mods at the time of export.
+                    </p>
+                </section>
+                <section>
+                    <h2 class="text-brand-text font-bold mb-2 uppercase text-xs tracking-widest">Statistics</h2>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-zinc-900 p-4 rounded-2xl border border-line text-center">
+                            <div class="text-2xl font-bold">1</div>
+                            <div class="text-[10px] text-zinc-600 uppercase">Posts</div>
+                        </div>
+                        <div class="bg-zinc-900 p-4 rounded-2xl border border-line text-center">
+                            <div class="text-2xl font-bold">2</div>
+                            <div class="text-[10px] text-zinc-600 uppercase">Players</div>
+                        </div>
+                        <div class="bg-zinc-900 p-4 rounded-2xl border border-line text-center">
+                            <div class="text-2xl font-bold">0</div>
+                            <div class="text-[10px] text-zinc-600 uppercase">Mods</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            // Remove active from all nav items
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            
+            // Set active nav item
+            const navItems = document.querySelectorAll('.nav-item');
+            const index = ['feed', 'players', 'mods', 'info'].indexOf(pageId);
+            if (index !== -1) navItems[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

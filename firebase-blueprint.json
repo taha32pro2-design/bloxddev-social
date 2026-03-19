@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about a player in the BloxdDev ecosystem.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth ID." },
+        "displayName": { "type": "string", "description": "The player's chosen name." },
+        "email": { "type": "string", "description": "The player's Gmail address." },
+        "photoURL": { "type": "string", "description": "URL to the player's avatar." },
+        "level": { "type": "number", "description": "The player's current level." },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "The player's role (admin for BloxdDev)." },
+        "bio": { "type": "string", "description": "Short description about the player." },
+        "followerCount": { "type": "number", "description": "Number of followers." },
+        "followingCount": { "type": "number", "description": "Number of players followed." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role"]
+    },
+    "Post": {
+      "title": "Social Post",
+      "description": "A post shared by a player on the feed.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "description": "The UID of the post creator." },
+        "authorName": { "type": "string", "description": "The name of the post creator." },
+        "authorPhoto": { "type": "string", "description": "The photo URL of the post creator." },
+        "content": { "type": "string", "description": "The text content of the post." },
+        "imageUrl": { "type": "string", "description": "Optional image URL attached to the post." },
+        "likeCount": { "type": "number", "description": "Number of likes." },
+        "commentCount": { "type": "number", "description": "Number of comments." },
+        "isPinned": { "type": "boolean", "description": "Whether the post is pinned by an admin." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "content", "createdAt"]
+    },
+    "Mod": {
+      "title": "Game Mod",
+      "description": "A browser script or tool shared by a player.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "description": "The UID of the mod creator." },
+        "authorName": { "type": "string", "description": "The name of the mod creator." },
+        "title": { "type": "string", "description": "The name of the mod." },
+        "description": { "type": "string", "description": "Description of what the mod does." },
+        "code": { "type": "string", "description": "The actual text code of the mod." },
+        "imageUrl": { "type": "string", "description": "Optional screenshot of the mod (base64)." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "title", "description", "code", "createdAt"]
+    },
+    "Notification": {
+      "title": "User Notification",
+      "description": "Alerts for follows, comments, or likes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the recipient." },
+        "type": { "type": "string", "enum": ["follow", "comment", "like"], "description": "Type of notification." },
+        "fromId": { "type": "string", "description": "The UID of the sender." },
+        "fromName": { "type": "string", "description": "The name of the sender." },
+        "postId": { "type": "string", "description": "Optional ID of the related post." },
+        "isRead": { "type": "boolean", "description": "Whether the notification has been seen." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "fromId", "fromName", "isRead", "createdAt"]
+    },
+    "Comment": {
+      "title": "Post Comment",
+      "description": "A comment on a specific post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "The ID of the parent post." },
+        "authorUid": { "type": "string", "description": "The UID of the commenter." },
+        "authorName": { "type": "string", "description": "The name of the commenter." },
+        "content": { "type": "string", "description": "The text of the comment." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorUid", "authorName", "content", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow Relationship",
+      "description": "Tracks who follows whom.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "The UID of the follower." },
+        "followedId": { "type": "string", "description": "The UID of the player being followed." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followedId", "createdAt"]
+    },
+    "Like": {
+      "title": "Post Like",
+      "description": "Tracks which users liked which posts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who liked." },
+        "postId": { "type": "string", "description": "The ID of the post liked." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "Player profile data." },
+    "/posts/{postId}": { "schema": "Post", "description": "Feed posts." },
+    "/mods/{modId}": { "schema": "Mod", "description": "Shared mods." },
+    "/posts/{postId}/comments/{commentId}": { "schema": "Comment", "description": "Comments on posts." },
+    "/follows/{followId}": { "schema": "Follow", "description": "Social graph." },
+    "/likes/{likeId}": { "schema": "Like", "description": "Post likes." },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User alerts." }
+  }
+}
